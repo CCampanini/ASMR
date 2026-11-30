@@ -10,6 +10,7 @@ prefixes:
   BODCParameterUsage: http://vocab.nerc.ac.uk/collection/P01/current/
   BODCParameterSemantic: http://vocab.nerc.ac.uk/collection/S18/current/
   cmecs: https://w3id.org/CMECS/
+  dcat: http://www.w3.org/ns/dcat#
   dcterms: http://purl.org/dc/terms/
   DSInitiativeTypeCode: http://vocab:nerc:ac:uk/collection/G07/current/
   dwc: http://rs.tdwg.org/dwc/terms/
@@ -29,11 +30,12 @@ prefixes:
   movebank: http://vocab.nerc.ac.uk/collection/MVB/current/
   nmcd: https://w3id.org/nmdc/
   obo: http://purl.obolibrary.org/obo/
-  PATO: http://purl.obolibrary.org/obo/
+  PATO: http://purl.obolibrary.org/obo/PATO_
   qudtUnit: http://qudt.org/vocab/unit/
   SeaDataNetParameterDiscoveryVocabulary: http://vocab.nerc.ac.uk/collection/P02/current/
   SimpleLithology: http://resource.geosciml.org/classifier/cgi/lithology/
   tern: https://w3id.org/tern/ontologies/tern/Sensor
+  T4FS: http://purl.obolibrary.org/obo/T4FS_
   TRAITSTHES: https://kos:lifewatch:eu/thesauri/
   xmp: http://ns.adobe.com/xap/1.0/
 
@@ -74,15 +76,15 @@ classes:
       version:
         alias: Version
         description: >-
-          ASMR metadata table version
+          The version indicator (name or identifier) of ASMR metadata
         comments: >-
           Metadata Editors can associate different version coding, e.g. corresponding to the different data life stage
           at compilation.
         annotations:
           source:
-            value: asmr
+            value: The data catalog vocabulary
           slot_uri:
-            value: to_Create
+            value: http://www.w3.org/ns/dcat#version
         examples:
           - value: 1.0
         range: string
@@ -92,7 +94,8 @@ classes:
         close_mappings: []
         related_mappings: []
         narrow_mappings: []
-        broad_mappings: []
+        broad_mappings:
+          - dcat:version
         created_on: 2026-07-30
         last_updated_on: 2026-07-30
       MetadataDate:
@@ -309,28 +312,30 @@ classes:
         broad_mappings: []
         created_on: 2026-07-28
         last_updated_on: 2026-07-28
-      projectContact:
-        alias: Project Contact
+      contactPoint:
+        alias: Contact Point
         description: >-
+          Relevant contact information for the catalogued resource.
+        comments: >-
           A contact person and their contact (i.e., email address) for data enquiry
-        comments: []
         annotations:
           source:
-            value: Fair eDNA
+            value: The data catalog vocabulary
           slot_uri:
-            value: NA
+            value: http://www.w3.org/ns/dcat#contactPoint
         examples:
-          - value: xxxx@yyyy.com
+          - value: Name Surname, xxxx@yyyy.com
         range: string
         required: true
         recommended: false
-        exact_mappings: []
+        exact_mappings:
+          - dcat:contactPoint
         close_mappings: []
         related_mappings: []
         narrow_mappings: []
         broad_mappings: []
         created_on: 2026-07-28
-        last_updated_on: 2026-07-28
+        last_updated_on: 2026-11-08
       institutionCode:
         alias: Institution Code
         description: A name (or acronym) in use by an institution having custody of a resource.
@@ -618,25 +623,31 @@ classes:
         broad_mappings: []
         created_on: 2026-07-28
         last_updated_on: 2026-07-28
-      code_repo:
-        alias: Code Repository
-        description: Link to public repository where analysis code is archived
-        comments: []
+      repository:
+        alias: Repository
+        description: >-
+          Physical or digital storage location(s) that provide access to the data and other associated 
+          resorces, e.g. code or raw data
+        comments: >-
+          Each physical storage location should be provided together with the address and contact, while a 
+          URL should be provided for each digital location.
         annotations:
           source:
-            value: NOAA
+            value: terms4FAIRskills
+        slot_uri: http://purl.obolibrary.org/obo/T4FS_0000489
         examples:
           - value: https://github.com/aomlomics/gomecc
         range: string
         required: false
         recommended: false
         exact_mappings: []
-        close_mappings: []
+        close_mappings:
+          - T4FS:0000489
         related_mappings: []
         narrow_mappings: []
         broad_mappings: []
         created_on: 2026-07-28
-        last_updated_on: 2026-07-28
+        last_updated_on: 2026-11-08
   Location:
     attributes:
       locationID:
@@ -851,6 +862,53 @@ classes:
         broad_mappings: []
         created_on: 2026-07-28
         last_updated_on: 2026-07-28
+      minimumDepthInMeters:
+        alias: Minimum Surveyed Depth
+        description: >-
+          The greatest depth within a range of depths, measured relative to the vertical reference surface
+        comments:
+          In the context of ASMR, minimum surveyed depth expressed in metres during a dwc:event
+        annotations:
+          source:
+            value: DwC
+          slot_uri:
+            value: http://rs.tdwg.org/dwc/terms/minimumDepthInMeters
+        examples: [ ]
+        range: decimal
+        required: true
+        recommended: false
+        exact_mappings:
+          - dwc:minimumDepthInMeters
+        close_mappings: [ ]
+        related_mappings: [ ]
+        narrow_mappings: [ ]
+        broad_mappings: [ ]
+        created_on: 2026-07-28
+        last_updated_on: 2026-11-08
+      maximumDepthInMeters:
+        alias: Maximum Surveyed Depth
+        description: >-
+          The greatest depth within a range of depths, measured relative to the vertical reference surface 
+          indicated by the value of dwc:verticalDatum.
+        comments: >-
+          In the context of ASMR, maximum surveyed depth expressed in metres during a dwc:event
+        annotations:
+          source:
+            value: DwC
+          slot_uri:
+            value: to_create
+        examples: [ ]
+        range: decimal
+        required: true
+        recommended: false
+        exact_mappings:
+                  - dwc:maximumDepthInMeters[ ]
+        close_mappings: [ ]
+        related_mappings: [ ]
+        narrow_mappings: [ ]
+        broad_mappings: [ ]
+        created_on: 2026-07-28
+        last_updated_on: 2026-11-08
       verbatimSiteDescriptions:
         alias: Verbatim Site Descriptions
         description: Original textual description of the site(s).
@@ -1844,6 +1902,7 @@ classes:
           - value: >-
               {"minimumTemperatureInDegreesCelsius": 14, "maximumTemperatureInDegreesCelsius": 26,
               "maximumWaveHeightInMeter": 0.5, "weatherConditions": sunny}
+          - value: sunny, air temperature 24°C, SST 19°C
         range: string
         required: false
         recommended: true
@@ -1854,7 +1913,7 @@ classes:
         narrow_mappings: []
         broad_mappings: []
         created_on: 2026-07-28
-        last_updated_on: 2026-07-28
+        last_updated_on: 2026-11-08
       reportedExtremeConditions:
         alias: Reported Extreme Conditions
         description: >-
@@ -1872,91 +1931,6 @@ classes:
         recommended: true
         exact_mappings:
           - http://rs.tdwg.org/eco/terms/reportedExtremeConditions
-        close_mappings: []
-        related_mappings: []
-        narrow_mappings: []
-        broad_mappings: []
-        created_on: 2026-07-28
-        last_updated_on: 2026-07-28
-      minimumSurveyedDepth:
-        alias: Minimum Surveyed Depth
-        description: >-
-          Minimum surveyed depth expressed in metres
-        annotations:
-          source:
-            value: ASMR
-          slot_uri:
-            value: to_create
-        examples: []
-        range: decimal
-        required: true
-        recommended: false
-        exact_mappings: []
-        close_mappings: []
-        related_mappings: []
-        narrow_mappings: []
-        broad_mappings: []
-        created_on: 2026-07-28
-        last_updated_on: 2026-07-28
-      maximumSurveyedDepth:
-        alias: Maximum Surveyed Depth
-        description: >-
-          Maximum surveyed depth expressed in metres
-        comments: []
-        annotations:
-          source:
-            value: ASMR
-          slot_uri:
-            value: to_create
-        examples: []
-        range: decimal
-        required: true
-        recommended: false
-        exact_mappings: []
-        close_mappings: []
-        related_mappings: []
-        narrow_mappings: []
-        broad_mappings: []
-        created_on: 2026-07-28
-        last_updated_on: 2026-07-28
-      minimumAnalyzedDepth:
-        alias: Minimum Analyzed Depth
-        description: >-
-          Minimum surveyed depth whose samples were included in descriptive
-          or quantitative analyses expressed in metres
-        comments: []
-        annotations:
-          source:
-            value: ASMR
-          slot_uri:
-            value: to_create
-        examples: []
-        range: decimal
-        required: false
-        recommended: true
-        exact_mappings: []
-        close_mappings: []
-        related_mappings: []
-        narrow_mappings: []
-        broad_mappings: []
-        created_on: 2026-07-28
-        last_updated_on: 2026-07-28
-      maximumAnalyzedDepth:
-        alias: Maximum Analyzed Depth
-        description: >-
-          Maximum surveyed depth whose samples were included in descriptive or quantitative analyses expressed
-          in metres
-        comments: []
-        annotations:
-          source:
-            value: ASMR
-          slot_uri:
-            value: to_create
-        examples: []
-        range: decimal
-        required: false
-        recommended: true
-        exact_mappings: []
         close_mappings: []
         related_mappings: []
         narrow_mappings: []
@@ -2723,7 +2697,7 @@ classes:
         related_mappings: []
         narrow_mappings: []
         broad_mappings:
-          - PATO:PATO_0000004
+          - PATO:0000004
           - TRAITSTHES:traits/c_b3723eba
         created_on: 2026-07-30
         last_updated_on: 2026-07-30
@@ -2753,7 +2727,7 @@ classes:
         related_mappings: []
         narrow_mappings: []
         broad_mappings:
-          - PATO:PATO_0000004
+          - PATO:0000004
           - TRAITSTHES:traits/c_b3723eba
         created_on: 2026-07-30
         last_updated_on: 2026-07-30
@@ -2781,7 +2755,7 @@ classes:
         exact_mappings: []
         close_mappings: []
         related_mappings:
-          - PATO:PATO_0000004
+          - PATO:0000004
           - TRAITSTHES:traits/c_b3723eba
         narrow_mappings: []
         broad_mappings: []
@@ -3924,6 +3898,50 @@ classes:
         broad_mappings: []
         created_on: 2026-07-28
         last_updated_on: 2026-07-28
+    minimumAnalyzedDepth:
+      alias: Minimum Analyzed Depth
+      description: >-
+        Minimum surveyed depth whose samples were included in descriptive
+        or quantitative analyses expressed in metres
+      comments: [ ]
+      annotations:
+        source:
+          value: ASMR
+        slot_uri:
+          value: to_create
+      examples: [ ]
+      range: decimal
+      required: false
+      recommended: true
+      exact_mappings: [ ]
+      close_mappings: [ ]
+      related_mappings: [ ]
+      narrow_mappings: [ ]
+      broad_mappings: [ ]
+      created_on: 2026-07-28
+      last_updated_on: 2026-07-28
+    maximumAnalyzedDepth:
+      alias: Maximum Analyzed Depth
+      description: >-
+        Maximum surveyed depth whose samples were included in descriptive or quantitative analyses expressed
+        in metres
+      comments: [ ]
+      annotations:
+        source:
+          value: ASMR
+        slot_uri:
+          value: to_create
+      examples: [ ]
+      range: decimal
+      required: false
+      recommended: true
+      exact_mappings: [ ]
+      close_mappings: [ ]
+      related_mappings: [ ]
+      narrow_mappings: [ ]
+      broad_mappings: [ ]
+      created_on: 2026-07-28
+      last_updated_on: 2026-07-28
     totalAreaSampledValue:
       alias: Total Area Sampled Value
       description: >-
