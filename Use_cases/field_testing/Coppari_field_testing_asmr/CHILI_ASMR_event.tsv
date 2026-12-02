@@ -1,0 +1,8 @@
+eventID	parentEventID	eventRemarks	eventDate	eventDurationValue	eventDurationUnit	verbatimEventDate	verbatimEventTime	reportedWeather	reportedExtremeConditions
+CHILI_TRAPS_09		Expedition							
+CHILI_TRAPS_09_26_PP	CHILI_TRAPS	Survey site	2026-09-20T16:00Z	T1H37M	https://qudt.org/vocab/unit/HR	20-set-26	16:00	Sunny	No
+CHILI_TRAPS_09_26_PP_IN	CHILI_TRAPS_09_26_PP	Forest 							
+CHILI_TRAPS_09_26_PP_OUT	CHILI_TRAPS_09_26_PP	No Forest							
+CHILI_TRAPS_09_26_PS	CHILI_TRAPS	Survey site	2026-09-21T15:49Z	T2H1M	https://qudt.org/vocab/unit/HR	21-set-26	15.49	Sunny	No
+CHILI_TRAPS_09_26_PS_IN	CHILI_TRAPS_09_26_PS	Forest 							
+CHILI_TRAPS_09_26_PS_OUT	CHILI_TRAPS_09_26_PS	No Forest							

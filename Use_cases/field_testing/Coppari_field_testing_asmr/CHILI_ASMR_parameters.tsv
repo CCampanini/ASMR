@@ -1,0 +1,2 @@
+eventID	parentEventID	inSituAbioticParametersCollected	inSituAbioticParametersAnalyzed	exSituAbioticParametersAnalyzed	bioEcoParameters	EssentialClimateVariables	EssentialBiodiversityVariables	EssentialOceanVariables	ecosystemServicesName	ecosystemServicesScheme
+CHILI_TRAPS_09_26_PP	CHILI_TRAPS	Water Temperature | Sedimentation	Sedimentation	Not collected	alpha diversity [http://data.loterre.fr/ark:/67375/BLH-SXB2Q5MC-Z] | beta diversity [http://data.loterre.fr/ark:/67375/BLH-GHNBPCZK-S]	Not collected	Community abundance	Not collected	Not applicable	Not applicable
